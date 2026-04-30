@@ -9,4 +9,4 @@ Adds a button to search for active forks of the original Github repository on te
 
 ## LICENSE
 
-> This project is licensed under the [MIT License]().
+> This project is licensed under the [MIT License](https://github.com/Myst1cX/github-find-active-forks-userscript/blob/main/LICENSE.md).

@@ -2,18 +2,21 @@
 // @name            Github Repository Active Forks (Fixed)
 // @description     Adds a button to search for active forks of the original Github repository on techgaun.github.io. A fixed version of iamMG's userscript.
 // @icon            https://github.githubassets.com/favicons/favicon-dark.svg
-// @namespace       Myst1cX (original credits to iamMG)
-// @version         1.2.fixed
+// @namespace       Myst1cX (userscript fix), iamMG (original userscript creator), techbaun ("Active Github Forks" site)
+// @version         1.1.fixed
 // @match           https://github.com/*/*
 // @run-at          document-end
 // @grant           none
+// @copyright		2020, iamMG (https://openuserjs.org/users/iamMG)
+// @license 		MIT
 // @homepageURL  https://github.com/Myst1cX/github-find-active-forks
 // @supportURL   https://github.com/Myst1cX/github-find-active-forks/issues
 // @updateURL    https://raw.githubusercontent.com/Myst1cX/github-find-active-forks/main/github-find-active-repository-forks.user.js
 // @downloadURL  https://raw.githubusercontent.com/Myst1cX/github-find-active-forks/main/github-find-active-repository-forks.user.js
 // ==/UserScript==
 
-// CREDITS TO THE ORIGINAL USERSCRIPT: (https://openuserjs.org/scripts/iamMG/Github_Repository_Active_Forks)
+// Credits to iamMG's original userscript: (https://openuserjs.org/scripts/iamMG/Github_Repository_Active_Forks)
+// Credits to techbaun's "Active Github Forks" site: (https://techgaun.github.io/active-forks)
 
 (function() {
     'use strict';

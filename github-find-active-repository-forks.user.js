@@ -3,7 +3,7 @@
 // @description     Adds a button to search for active forks of the original Github repository on techgaun.github.io. A fixed version of iamMG's userscript.
 // @icon            https://github.githubassets.com/favicons/favicon-dark.svg
 // @namespace       Myst1cX (userscript fix), iamMG (original userscript creator), techbaun ("Active Github Forks" site)
-// @version         1.1.fixed
+// @version         1.1.fixedv2
 // @match           https://github.com/*/*
 // @run-at          document-end
 // @grant           none
@@ -30,7 +30,9 @@
     link.textContent = "Active Forks";
 
     // Use reliable repo URL (instead of scraping DOM)
-    var url = location.origin + location.pathname.replace(/\/$/, '');
+    // Derive repository root (not /pull, /issues, etc.) - fixedv2 code change
+    var parts = location.pathname.split('/');
+    var url = location.origin + '/' + parts[1] + '/' + parts[2];
 
     // Use native link instead of GM.openInTab
     link.href = "https://techgaun.github.io/active-forks/index.html#" + url;

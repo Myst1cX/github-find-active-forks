@@ -3,7 +3,7 @@
 // @description     Adds a button to search for active forks of the original Github repository on techgaun.github.io. A fixed version of iamMG's userscript.
 // @icon            https://github.githubassets.com/favicons/favicon-dark.svg
 // @namespace       Myst1cX (userscript fix), iamMG (original userscript creator), techbaun ("Active Github Forks" site)
-// @version         1.1.forkV3
+// @version         1.1.forkV4
 // @match           https://github.com/*/*
 // @run-at          document-end
 // @grant           none
@@ -48,6 +48,13 @@
         // We now find the row by its data-testid attribute, written in [square brackets].
         var container = document.querySelector('[data-testid="repo-header-actions"]');
         if (!container) return;
+
+        // forkV4: hide our button if the Fork button's counter says 0, as there are no forks to search
+        var forks = container.querySelector('[data-testid="fork-button"] [data-component="CounterLabel"]');
+        if (forks && forks.textContent.trim() === '0') {
+            kid.remove();
+            return;
+        }
 
         // Avoid duplicates
         if (document.getElementById('active-forks-btn')) return;

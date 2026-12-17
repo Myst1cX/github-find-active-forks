@@ -3,7 +3,7 @@
 // @description     Adds a button to search for active forks of the original Github repository on techgaun.github.io. A fixed version of iamMG's userscript.
 // @icon            https://github.githubassets.com/favicons/favicon-dark.svg
 // @namespace       Myst1cX (userscript fix), iamMG (original userscript creator), techbaun ("Active Github Forks" site)
-// @version         1.1.fixedv2
+// @version         1.1.forkV3
 // @match           https://github.com/*/*
 // @run-at          document-end
 // @grant           none
@@ -21,8 +21,10 @@
 (function() {
     'use strict';
 
-    var kid = document.createElement("div");
-    kid.classList.add("btn-with-count");
+    // forkV3: GitHub redesigned the Watch/Fork/Star row, so the Active Forks button stopped appearing in fixedv2 version of the script.
+    // The row is now a list (<ul>), so our wrapper is a list item (<li>) instead of a <div>.
+    // The v2's "btn-with-count" class on the wrapper was removed, as our button shows no counter.
+    var kid = document.createElement("li");
 
     var link = document.createElement("a");
     link.className = "btn btn-sm";
@@ -42,8 +44,9 @@
     kid.appendChild(link);
 
     function insert() {
-        // Updated container selector (fallback included)
-        var container = document.querySelector('.pagehead-actions, .gh-header-actions');
+        // forkV3: fixedv2 script version looked for the old class names (.pagehead-actions, .gh-header-actions).
+        // We now find the row by its data-testid attribute, written in [square brackets].
+        var container = document.querySelector('[data-testid="repo-header-actions"]');
         if (!container) return;
 
         // Avoid duplicates
